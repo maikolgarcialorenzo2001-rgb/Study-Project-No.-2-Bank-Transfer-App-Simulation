@@ -1,0 +1,8 @@
+import "./stepsProgress"
+import "./step1"
+import "./step2"
+import "./step3"
+import "./step4"
+import "./events"
+import "./reloadTimer"
+import "./backSteps"

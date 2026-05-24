@@ -1,0 +1,19 @@
+{
+  "name": "03-transferencia-bancaria",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "rollup --watch --config",
+    "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "rollup": "^4.60.1",
+    "tailwindcss": "^4.2.2"
+  }
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank app</title>
+    <link rel="stylesheet" href="./src/output.css">
+    <script defer src="./public/bundle.js"></script>
+</head>
+
+<body class="w-screen h-screen bg-[#0d0822] flex justify-center items-center">
+    <div id="principalContainer"
+        class="w-175 h-120 bg-[#161129] border border-violet-900 rounded-xl grid grid-rows-9 grid-cols-1 justify-center">
+        <div class="row-span-1 flex items-center justify-center">
+            <h1 class="text-white font-bold text-xl mr-6 mt-6 cursor-default">Transferencia Bancaria</h1>
+        </div>
+        <div class="row-span-2">
+            <div class="relative w-full px-6 mt-8">
+
+                <!-- Línea continua detrás -->
+                <div class="absolute top-5.5 inset-x-14 h-1 bg-gray-700 -translate-y-1/2"></div>
+
+                <!-- Contenedor de pasos -->
+                <div id="stepsContainer" class="relative flex justify-between">
+
+                    <!-- Paso 1 -->
+                    <div class="step-item" data-steps="1">
+                        <div data-stepComplete="1"  class="step-circle cursor-pointer hover:scale-105 transitio-all ease-in-out duration-300">1
+                        </div>
+                        <p class="step-label cursor-default">Cantidad</p>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div class="step-item" data-steps="2">
+                        <div data-stepComplete="2" class="step-circle cursor-pointer hover:scale-105 transitio-all ease-in-out duration-300">2
+                        </div>
+                        <p class="step-label cursor-default">Datos</p>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="step-item" data-steps="3">
+                        <div data-stepComplete="3" class="step-circle cursor-pointer hover:scale-105 transitio-all ease-in-out duration-300">3
+                        </div>
+                        <p class="step-label cursor-default">Método</p>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div class="step-item" data-steps="4">
+                        <div data-stepComplete="4" class="step-circle cursor-pointer hover:scale-105 transitio-all ease-in-out duration-300">4
+                        </div>
+                        <p class="step-label cursor-default">Confirmación</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="row-span-6 flex flex-col justify-center items-center">
+            <p class="font-bold text-white mt-4 cursor-default text-[16px]" id="stepsTittle">Ingresa los datos del
+                receptor</p>
+            <div id="iterationField" class="w-[90%] h-[90%]">
+
+                <form class="flex flex-col justify-between h-full duration-300 ease-in-out transition-all" id="form">
+                    <div class="flex flex-row justify-between mt-10" id="container">
+                        <!-- Step 1 -->
+                        <div data-step="1" class="flex flex-row justify-between" id="step1">
+                            <div class="flex flex-col ml-12">
+                                <p class="text-center font-medium text-white mb-2 cursor-default">Nombre del receptor
+                                </p>
+                                <label class="text-white rounded">
+                                    <input id="nameField" type="text" class="bg-gray-800 text-white p-2 rounded"
+                                        placeholder="Nombre">
+                                </label>
+                                <p id="step1Error"
+                                    class="text-center text-white font-light mt-0.5 cursor-default hidden">
+                                    Nombre no válido
+                                </p>
+                            </div>
+
+                            <div class="flex flex-col ml-32">
+                                <p class="text-center font-medium text-white mb-2 cursor-default">Correo del receptor
+                                </p>
+                                <label class="text-white rounded">
+                                    <input id="emailField" type="text" class="bg-gray-800 text-white p-2 rounded"
+                                        placeholder="Correo">
+                                </label>
+                                <p id="step1Error2"
+                                    class="text-center text-white font-light mt-0.5 cursor-default hidden">
+                                    Correo no válido
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div data-step="2" id="step2" class="hidden flex-row justify-center items-center ml-12">
+                            <div class="flex flex-col ml-32 w-64"> <!-- ancho fijo -->
+
+                                <p class="text-center font-medium text-white mb-2 cursor-default">
+                                    Cantidad a transferir
+                                </p>
+
+                                <label class="text-white rounded">
+                                    <input id="cashField" type="text"
+                                        class="bg-gray-800 text-white p-2 text-center w-full" placeholder="$100">
+                                </label>
+
+                                <p id="cashError"
+                                    class="text-center text-white font-light mt-1 cursor-default h-5 overflow-hidden">
+                                </p>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Step 3 -->
+                        <div data-step="3" class="hidden gap-4 flex-row justify-center items-center mt-4" id="step3">
+                            <label
+                                class="method-option bg-yellow-400 rounded-xl font-medium hover:bg-black hover:text-yellow-400 border-yellow-400 hover:border p-2 w-50 cursor-pointer ease-in-out transition-all duration-300 flex just">
+                                <input class="mr-2" type="radio" name="method" value="Zelle">
+                                Zelle
+                                <svg class="ml-24" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24">
+                                    <path fill="currentColor"
+                                        d="M13.559 24h-2.841a.483.483 0 0 1-.483-.483v-2.765H5.638a.667.667 0 0 1-.666-.666v-2.234a.67.67 0 0 1 .142-.412l8.139-10.382h-7.25a.667.667 0 0 1-.667-.667V3.914c0-.367.299-.666.666-.666h4.23V.483c0-.266.217-.483.483-.483h2.841c.266 0 .483.217.483.483v2.765h4.323c.367 0 .666.299.666.666v2.137a.67.67 0 0 1-.141.41l-8.19 10.481h7.665c.367 0 .666.299.666.666v2.477a.667.667 0 0 1-.666.667h-4.32v2.765a.483.483 0 0 1-.483.483" />
+                                </svg>
+                            </label>
+
+
+                            <label
+                                class="method-option bg-yellow-400 rounded-xl font-medium hover:bg-black hover:text-yellow-400 border-yellow-400 hover:border p-2 w-50 cursor-pointer ease-in-out transition-all duration-300 flex">
+                                <input class="mr-2" type="radio" name="method" value="Paypal">
+                                PayPal
+                                <svg class="ml-20 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 256 302">
+                                    <path fill="#27346a"
+                                        d="M217.168 23.507C203.234 7.625 178.046.816 145.823.816h-93.52A13.39 13.39 0 0 0 39.076 12.11L.136 259.077c-.774 4.87 2.997 9.28 7.933 9.28h57.736l14.5-91.971l-.45 2.88c1.033-6.501 6.593-11.296 13.177-11.296h27.436c53.898 0 96.101-21.892 108.429-85.221c.366-1.873.683-3.696.957-5.477q-2.334-1.236 0 0c3.671-23.407-.025-39.34-12.686-53.765" />
+                                    <path fill="#27346a"
+                                        d="M102.397 68.84a11.7 11.7 0 0 1 5.053-1.14h73.318c8.682 0 16.78.565 24.18 1.756a102 102 0 0 1 6.177 1.182a90 90 0 0 1 8.59 2.347c3.638 1.215 7.026 2.63 10.14 4.287c3.67-23.416-.026-39.34-12.687-53.765C203.226 7.625 178.046.816 145.823.816H52.295C45.71.816 40.108 5.61 39.076 12.11L.136 259.068c-.774 4.878 2.997 9.282 7.925 9.282h57.744L95.888 77.58a11.72 11.72 0 0 1 6.509-8.74" />
+                                    <path fill="#2790c3"
+                                        d="M228.897 82.749c-12.328 63.32-54.53 85.221-108.429 85.221H93.024c-6.584 0-12.145 4.795-13.168 11.296L61.817 293.621c-.674 4.262 2.622 8.124 6.934 8.124h48.67a11.71 11.71 0 0 0 11.563-9.88l.474-2.48l9.173-58.136l.591-3.213a11.71 11.71 0 0 1 11.562-9.88h7.284c47.147 0 84.064-19.154 94.852-74.55c4.503-23.15 2.173-42.478-9.739-56.054c-3.613-4.112-8.1-7.508-13.327-10.28c-.283 1.79-.59 3.604-.957 5.477" />
+                                    <path fill="#1f264f"
+                                        d="M216.952 72.128a90 90 0 0 0-5.818-1.49a110 110 0 0 0-6.177-1.174c-7.408-1.199-15.5-1.765-24.19-1.765h-73.309a11.6 11.6 0 0 0-5.053 1.149a11.68 11.68 0 0 0-6.51 8.74l-15.582 98.798l-.45 2.88c1.025-6.501 6.585-11.296 13.17-11.296h27.444c53.898 0 96.1-21.892 108.428-85.221c.367-1.873.675-3.688.958-5.477q-4.682-2.47-10.14-4.279a83 83 0 0 0-2.77-.865" />
+                                </svg>
+                            </label>
+
+                            <label
+                                class="method-option bg-yellow-400 rounded-xl font-medium hover:bg-black hover:text-yellow-400 border-yellow-400 hover:border p-2 w-50 cursor-pointer ease-in-out transition-all duration-300 flex">
+                                <input type="radio" name="method" value="Targeta Magnética">
+                                Targ. Magnética
+                                <svg class="ml-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24">
+                                    <g fill="none">
+                                        <path
+                                            d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+                                        <path fill="currentColor"
+                                            d="M19 4a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm1 6H4v7a1 1 0 0 0 .883.993L5 18h14a1 1 0 0 0 .993-.883L20 17zm-3 3a1 1 0 0 1 .117 1.993L17 15h-3a1 1 0 0 1-.117-1.993L14 13zm2-7H5a1 1 0 0 0-1 1v1h16V7a1 1 0 0 0-1-1" />
+                                    </g>
+                                </svg>
+                            </label>
+                            <p id="error3"
+                                class="fixed hidden top-110 left-160 text-center text-white font-light mt-1 cursor-default h-5">
+                                Debe seleccionar un método de pago!</p>
+                        </div>
+                        <!-- Step 4 -->
+                        <div data-step="4" id="step4"
+                            class="hidden flex-col items-center justify-center cursor-default w-64 text-center ml-44">
+
+                            <p class="text-white font-normal">Cantidad: $<span class="font-medium">100</span></p>
+                            <p class="text-white font-normal">Receptor: <span class="font-medium">Carlos</span></p>
+                            <p class="text-white font-normal">Correo: <span class="font-medium">pepe@pepe.com</span></p>
+                            <p class="text-white font-normal">Método de pago: <span class="font-medium">Targ. magnética</span></p>
+
+                        </div>
+
+                    </div>
+                    <div class="flex bg-yellow-400 font-bold relative bottom-12 left-62 w-36 justify-between items-center p-2 h-10 rounded-md cursor-pointer transition-all ease-in-out duration-300 hover:bg-black hover:text-yellow-400 border-amber-400 hover:border"
+                        id="nextBtn">Siguiente <svg class="rounded-4xl" xmlns="http://www.w3.org/2000/svg" width="32"
+                            height="32" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M4 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm13.657 9l-5.95 5.95V13H6.345v-2h5.364V6.05z" />
+                        </svg></div>
+                    <button type="button"
+                        class="overflow-hidden hidden bg-yellow-400 font-bold relative bottom-12 left-59 w-36 justify-between items-center p-2 h-10 rounded-md cursor-pointer transition-all ease-in-out duration-300 hover:bg-black hover:text-yellow-400 border-amber-400 hover:border"
+                        id="finishBtn">
+
+                        <span id="finishText" class="relative z-10">Transferir</span>
+
+                        <svg class="relative z-10" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+                            viewBox="0 0 24 24">
+                            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="1.5"
+                                d="M1.5 23.25h21m-21-3h21M3 9.75v7.5m3-7.5v7.5m4.5-7.5v7.5m3-7.5v7.5m4.5-7.5v7.5m3-7.5v7.5m1.5-10.5h-21L11.189.988a1.5 1.5 0 0 1 1.622 0z" />
+                        </svg>
+
+                        <!-- Overlay de carga -->
+                        <div id="loadingOverlay"
+                            class="absolute inset-0 bg-black opacity-0 w-0 h-full transition-all duration-5000">
+                        </div>
+                    </button>
+
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="hidden flex-col gap-8 justify-center items-center border border-violet-900 bg-[#161129] p-4 h-48 w-lg"
+        id="completed">
+        <h2 class="text-white font-bold text-2xl cursor-default">Transferencia Completada</h2>
+        <svg class="text-yellow-400" xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 48 48">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+                <path
+                    d="m24 4l5.253 3.832l6.503-.012l1.997 6.188l5.268 3.812L41 24l2.021 6.18l-5.268 3.812l-1.997 6.188l-6.503-.012L24 44l-5.253-3.832l-6.503.012l-1.997-6.188l-5.268-3.812L7 24l-2.021-6.18l5.268-3.812l1.997-6.188l6.503.012z" />
+                <path d="m17 24l5 5l10-10" />
+            </g>
+        </svg>
+        <p class="font-light text-white bottom-0 right-0" id="showTimer">La página se reiniciará en <span class="font-bold" id="showSeconds">10</span> segundos</p>
+    </div>
+</body>
+
+</html>
